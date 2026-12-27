@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A propeller plane seen from above: drawn for this port, not taken from the game. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#D8C8A8" android:pathData="M51,30 C51,27 57,27 57,30 L57,76 C57,79 51,79 51,76 Z" />
+    <path android:fillColor="#C0AC88" android:pathData="M30,48 L78,48 C80,48 80,56 78,56 L30,56 C28,56 28,48 30,48 Z" />
+    <path android:fillColor="#C0AC88" android:pathData="M44,72 L64,72 C65,72 65,77 64,77 L44,77 C43,77 43,72 44,72 Z" />
+    <path android:fillColor="#E06030" android:pathData="M34,49 a3,3 0 1,0 0.1,0 Z M74,49 a3,3 0 1,0 0.1,0 Z" />
+    <path android:fillColor="#3A2A20" android:pathData="M52,36 L56,36 L56,42 L52,42 Z" />
+    <path android:strokeColor="#F2E6C8" android:strokeWidth="1.5" android:fillColor="#00000000" android:pathData="M45,27 L63,27" />
+</vector>

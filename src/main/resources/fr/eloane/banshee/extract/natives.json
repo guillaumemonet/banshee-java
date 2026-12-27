@@ -1,0 +1,383 @@
+{
+ "0": {
+  "name": "debug_raster_color"
+ },
+ "1": {
+  "name": "turn_delta_8dir"
+ },
+ "2": {
+  "name": "turret_fire_dir_table"
+ },
+ "3": {
+  "name": "restore_spawn_velocity"
+ },
+ "4": {
+  "name": "random_horizontal_launch"
+ },
+ "5": {
+  "name": "wait_player_below_in_column"
+ },
+ "6": {
+  "name": "multi_turret_boss_tick"
+ },
+ "7": {
+  "name": "slide_with_global_vx"
+ },
+ "8": {
+  "name": "decelerate_x_and_park"
+ },
+ "9": {
+  "name": "fire_fan5_left"
+ },
+ "10": {
+  "name": "fire_fan5_right"
+ },
+ "11": {
+  "name": "fire_fan5_down"
+ },
+ "12": {
+  "name": "velocity_from_y_table"
+ },
+ "13": {
+  "name": "fire_spread3"
+ },
+ "14": {
+  "name": "emit_puff_tabled"
+ },
+ "15": {
+  "name": "random_upward_toss"
+ },
+ "16": {
+  "name": "spawn_falling_at_offset"
+ },
+ "17": {
+  "name": "aim_select_right_gun"
+ },
+ "18": {
+  "name": "aim_select_left_gun"
+ },
+ "19": {
+  "name": "fire_by_pose"
+ },
+ "20": {
+  "name": "spawn_player_attacker_limited"
+ },
+ "21": {
+  "name": "target_from_spawn_param"
+ },
+ "22": {
+  "name": "burst_12_fragments"
+ },
+ "23": {
+  "name": "burst_16_fragments"
+ },
+ "24": {
+  "name": "boss_counter_gate"
+ },
+ "25": {
+  "name": "wander_circle_steer"
+ },
+ "26": {
+  "name": "random_chance_spawn"
+ },
+ "27": {
+  "name": "turret_fire_dir_table_t106"
+ },
+ "28": {
+  "name": "turn_delta_8dir_x7"
+ },
+ "29": {
+  "name": "turret_fire_dir7_jitter"
+ },
+ "30": {
+  "name": "turret3_aim_fire_loop_A"
+ },
+ "31": {
+  "name": "turret3_aim_fire_loop_B"
+ },
+ "32": {
+  "name": "add_vy_128"
+ },
+ "33": {
+  "name": "boss_display_attach_a"
+ },
+ "34": {
+  "name": "boss_display_detach"
+ },
+ "35": {
+  "name": "boss_display_attach_border_sprites"
+ },
+ "36": {
+  "name": "set_copper_list_1d76"
+ },
+ "37": {
+  "name": "swinging_chain_controller"
+ },
+ "38": {
+  "name": "spawn_spread3_type0_a"
+ },
+ "39": {
+  "name": "spawn_shot_type0_random_vy"
+ },
+ "40": {
+  "name": "spawn_spread4_type9"
+ },
+ "41": {
+  "name": "chain_segment_follow_even"
+ },
+ "42": {
+  "name": "chain_segment_follow_odd"
+ },
+ "43": {
+  "name": "chain_death_drift_step"
+ },
+ "44": {
+  "name": "start_chain_retract"
+ },
+ "45": {
+  "name": "random_launch_toward_center"
+ },
+ "46": {
+  "name": "set_inert_unless_flag_2d04"
+ },
+ "47": {
+  "name": "boss_twin_turrets"
+ },
+ "48": {
+  "name": "projectile_move_until_offscreen"
+ },
+ "49": {
+  "name": "fall_with_gravity_timed"
+ },
+ "50": {
+  "name": "spawn_spread3_type9"
+ },
+ "51": {
+  "name": "boss_arms_controller"
+ },
+ "52": {
+  "name": "arm_segment_follow"
+ },
+ "53": {
+  "name": "aiming_turret_burst"
+ },
+ "54": {
+  "name": "direction_delta16"
+ },
+ "55": {
+  "name": "fire_in_facing_direction"
+ },
+ "56": {
+  "name": "steering_gunship"
+ },
+ "57": {
+  "name": "pattern_shooter_mirrored"
+ },
+ "58": {
+  "name": "jump_if_player_in_lower_cone"
+ },
+ "59": {
+  "name": "fire_table_direction"
+ },
+ "60": {
+  "name": "bomber_drop_on_player_below"
+ },
+ "61": {
+  "name": "thrust_along_facing_timed"
+ },
+ "62": {
+  "name": "set_boss_scroll_stop"
+ },
+ "63": {
+  "name": "fire_sequence_next"
+ },
+ "64": {
+  "name": "link_boss_part"
+ },
+ "65": {
+  "name": "l2_boss_main_ai"
+ },
+ "66": {
+  "name": "path_table_step_a"
+ },
+ "67": {
+  "name": "path_table_step_b"
+ },
+ "68": {
+  "name": "jump_if_player_near"
+ },
+ "69": {
+  "name": "spawn_hex_burst"
+ },
+ "70": {
+  "name": "dir_diff16"
+ },
+ "71": {
+  "name": "drift_decel_offscreen_kill"
+ },
+ "72": {
+  "name": "anim_frame_from_y_motion"
+ },
+ "73": {
+  "name": "fire_4_shot_fan"
+ },
+ "74": {
+  "name": "fire_3_shot_fan"
+ },
+ "75": {
+  "name": "set_screen_line_from_y"
+ },
+ "76": {
+  "name": "l2_twin_turret_boss_ai"
+ },
+ "77": {
+  "name": "rotating_launcher_spawn"
+ },
+ "78": {
+  "name": "register_boss_ptr"
+ },
+ "79": {
+  "name": "boss_arm_segment"
+ },
+ "80": {
+  "name": "follow_anchor_until_boss_counter"
+ },
+ "81": {
+  "name": "boss_attached_pod"
+ },
+ "82": {
+  "name": "cycle4_anim_until_offscreen"
+ },
+ "83": {
+  "name": "aim_from_trail_buffer"
+ },
+ "84": {
+  "name": "spawner_while_flag"
+ },
+ "85": {
+  "name": "set_flag_5e8"
+ },
+ "86": {
+  "name": "jitter_path_step"
+ },
+ "87": {
+  "name": "relative_dir"
+ },
+ "88": {
+  "name": "fire_dir_bullet"
+ },
+ "89": {
+  "name": "hover_bob_with_engine_sound"
+ },
+ "90": {
+  "name": "spawn_9_debris"
+ },
+ "91": {
+  "name": "dec3_frames"
+ },
+ "92": {
+  "name": "inc3_frames"
+ },
+ "93": {
+  "name": "follow_leader_vx_window"
+ },
+ "94": {
+  "name": "coast_with_friction_window"
+ },
+ "95": {
+  "name": "leader_window_setup"
+ },
+ "96": {
+  "name": "init_band_leader"
+ },
+ "97": {
+  "name": "init_band_follower"
+ },
+ "98": {
+  "name": "turret_aim_3dir_timed"
+ },
+ "99": {
+  "name": "accelerate_away_until_offscreen"
+ },
+ "100": {
+  "name": "restore_16_bytes_and_die"
+ },
+ "101": {
+  "name": "init_boss_slot_sequence"
+ },
+ "102": {
+  "name": "claim_slot_or_jump"
+ },
+ "103": {
+  "name": "mark_slot_destroyed"
+ },
+ "104": {
+  "name": "claim_slot_random_or_jump"
+ },
+ "105": {
+  "name": "turret_aim_5dir_fire"
+ },
+ "106": {
+  "name": "boss_blink_and_phase_dispatch"
+ },
+ "107": {
+  "name": "jump_if_target_not_ahead"
+ },
+ "108": {
+  "name": "turret_aim_3dir_fire"
+ },
+ "109": {
+  "name": "random_jump_3way"
+ },
+ "110": {
+  "name": "jump_by_target_side"
+ },
+ "111": {
+  "name": "wait_counter_4a"
+ },
+ "112": {
+  "name": "spawn_4_shots_fan_down"
+ },
+ "113": {
+  "name": "boss_random_mode_cycle_a"
+ },
+ "114": {
+  "name": "boss_random_mode_cycle_b"
+ },
+ "115": {
+  "name": "spawn_6_radial_burst"
+ },
+ "116": {
+  "name": "step_position_cycle"
+ },
+ "117": {
+  "name": "install_boss_copper_split"
+ },
+ "118": {
+  "name": "boss_chase_movement_dispatch"
+ },
+ "119": {
+  "name": "set_clip_line_from_scroll"
+ },
+ "120": {
+  "name": "spawn_type22_from_table"
+ },
+ "121": {
+  "name": "face_velocity_16dir"
+ },
+ "122": {
+  "name": "install_boss_copper_bplcon3"
+ },
+ "123": {
+  "name": "side_spawner_loop"
+ },
+ "124": {
+  "name": "pin_to_global_pos"
+ },
+ "125": {
+  "name": "spawn_random_explosion"
+ },
+ "126": {
+  "name": "spawn_spiral_explosion"
+ }
+}

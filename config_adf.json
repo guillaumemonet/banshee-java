@@ -1,0 +1,16 @@
+{
+    "$schema": "../../amiga-port-kit/schema/config_adf.schema.json",
+    "game": "Banshee",
+    "id": "banshee",
+    "data": {
+        "required": true,
+        "format": "ADF",
+        "localImport": true,
+        "disks": [
+            { "id": "disk1", "label": "Disk 1 of 4", "sps": 633, "spsDisk": 1, "volume": "bans1" },
+            { "id": "disk2", "label": "Disk 2 of 4", "sps": 633, "spsDisk": 2, "volume": "bans2" },
+            { "id": "disk3", "label": "Disk 3 of 4", "sps": 633, "spsDisk": 3, "volume": "bans3" },
+            { "id": "disk4", "label": "Disk 4 of 4", "sps": 633, "spsDisk": 4, "volume": "bans4" }
+        ]
+    }
+}

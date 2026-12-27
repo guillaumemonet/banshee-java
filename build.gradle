@@ -1,0 +1,182 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'fr.eloane.banshee'
+version = '0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // the studio's shared library (ports/amiga-port-kit): launcher (disks, logo) and game window (LWJGL)
+    implementation 'fr.eloane.kit:kit-amiga:0.14.1'        // RNC ProPack
+    implementation 'fr.eloane.kit:kit-launcher-desktop:0.14.1'
+    implementation 'fr.eloane.kit:kit-display-desktop:0.14.1'
+    implementation 'fr.eloane.kit:kit-audio-desktop:0.14.1'   // sound: mixer, Paula, ProTracker, OpenAL
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform { excludeTags 'lockstep' }
+    // disks for PipelineTest (the kit's folders, or -Padf=<dir>); the test is skipped when they are absent
+    if (project.hasProperty('adf')) systemProperty 'port.adf.dir', file(project.property('adf')).absolutePath
+}
+
+// native engine against the reference traces (../traces, made with the oracle kept outside the repository)
+tasks.register('lockstep', Test) {
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnitPlatform { includeTags 'lockstep' }
+    systemProperty 'banshee.traces', file('../traces').absolutePath
+    systemProperty 'banshee.assets', file('../assets').absolutePath
+    // -PrenderAll: RenderLockstepTest checks every picture of a run before failing; -PrenderFrom=N skips earlier ones
+    if (project.hasProperty('renderAll')) systemProperty 'banshee.render.all', 'true'
+    if (project.hasProperty('renderFrom')) systemProperty 'banshee.render.from', project.property('renderFrom')
+    // -PrenderOnly=play2_1p,demo3: only those runs
+    if (project.hasProperty('renderOnly')) systemProperty 'banshee.render.only', project.property('renderOnly')
+    // -PnoSound: LockstepTest does not compare the sound fields
+    if (project.hasProperty('noSound')) systemProperty 'banshee.lockstep.nosound', 'true'
+    testLogging { showStandardStreams = project.hasProperty('renderAll') }
+    outputs.upToDateWhen { false }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+application {
+    mainClass = 'fr.eloane.banshee.Main'
+}
+
+// config_adf.json (root of the repository): the disks expected, read by the studio's launcher
+tasks.named('processResources') {
+    from('config_adf.json')
+}
+
+// Assets live in ../assets (gradle extractAssets); override with -Dbanshee.assets=...
+tasks.named('run') {
+    systemProperty 'banshee.assets', file('../assets').absolutePath
+    systemProperty 'banshee.extracted', file('../extracted').absolutePath
+    // first launch: missing data is rebuilt from the disks found or imported by the kit's launcher
+    if (project.hasProperty('adf')) systemProperty 'port.adf.dir', file(project.property('adf')).absolutePath
+    standardInput = System.in
+    // optional: -Pbanshee.level=1..5 / -Pbanshee.players=2 for quick tests
+    ['banshee.level', 'banshee.players', 'banshee.cheat', 'banshee.invincible'].each { k ->
+        if (project.hasProperty(k)) systemProperty k, project.property(k)
+    }
+    // -Dkit.screenshot=<png> -Dkit.screenshot.after=N: a picture of the game, then quit
+    System.properties.each { k, v -> if (k.toString().startsWith('kit.')) systemProperty k.toString(), v }
+}
+
+// Finds the 4 disks (the kit's folders, -Padf=<dir>), has them imported if absent, lists them
+// gradle checkDisks [-Padf=<dir>]
+tasks.register('checkDisks', JavaExec) {
+    group = 'extraction'
+    description = 'Locates (or imports, through the launcher) the Banshee disks and describes them'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'fr.eloane.banshee.boot.Boot'
+    standardInput = System.in
+    if (project.hasProperty('adf')) systemProperty 'port.adf.dir', file(project.property('adf')).absolutePath
+    args file('..').absolutePath
+}
+
+// Stage 1 of the extraction: the disks (found by the kit, or in -Pdisks=<dir>) -> ../extracted/{adf,files,unpacked,bans_exe}
+// gradle extractAdf [-Pdisks=<dir or file>] [-Pout=<dir>]
+tasks.register('extractAdf', JavaExec) {
+    group = 'extraction'
+    description = 'Extracts the Banshee disk images (ADF/ZIP) into ../extracted'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'fr.eloane.banshee.extract.AdfExtractor'
+    def a = ['--out', project.findProperty('out') ?: file('../extracted').absolutePath]
+    if (project.hasProperty('disks')) a << file(project.property('disks')).absolutePath
+    args a
+}
+
+// Full pipeline: disks -> ../extracted -> ../assets
+// gradle extractAssets [-Pdisks=<dir or file>] [-Proot=<dir>] [-PskipDisks]
+tasks.register('extractAssets', JavaExec) {
+    group = 'extraction'
+    description = 'Rebuilds ../extracted and ../assets from the Banshee disk images'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'fr.eloane.banshee.extract.AssetExtractor'
+    def a = ['--root', project.findProperty('root') ?: file('..').absolutePath]
+    if (project.hasProperty('skipDisks')) a << '--skip-disks'
+    if (project.hasProperty('disks')) a << project.property('disks')
+    args a
+}
+
+// ---------------------------------------------------------------- release (jpackage)
+// gradle releaseZip  -> build/distributions/Banshee-<version>-<os>.zip : portable app image (launcher + minimal
+// JRE from jlink), no game data. On first launch the data is built in the user folder (%APPDATA%\Banshee...)
+// from the disks the player brings (found or imported by the studio's launcher; nothing is downloaded).
+// gradle releaseInstaller -Ptype=msi|exe|deb|rpm|dmg -> native installer (Windows needs WiX 3 on the PATH).
+def appVersion = '0.4.0'
+def jpackageBin = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(21) }
+        .map { it.metadata.installationPath.file('bin/jpackage').asFile.absolutePath }
+
+tasks.named('jar') {
+    manifest { attributes 'Main-Class': 'fr.eloane.banshee.Main', 'Implementation-Version': appVersion }
+}
+
+def jpackageArgs = { String type ->
+    ['--type', type, '--name', 'Banshee', '--app-version', appVersion,
+     '--description', 'Banshee (Amiga, 1994) Java port - game data built from your own disks',
+     '--input', layout.buildDirectory.dir('jpackage/input').get().asFile.absolutePath,
+     '--main-jar', tasks.named('jar').get().archiveFileName.get(), '--main-class', 'fr.eloane.banshee.Main',
+     '--add-modules', 'java.base,java.desktop,java.logging,jdk.unsupported',  // jdk.unsupported: sun.misc.Unsafe for LWJGL
+     '--jlink-options', '--strip-debug --no-header-files --no-man-pages',
+     '--java-options', '-Xmx1g']
+}
+
+tasks.register('jpackageInput', Sync) {
+    from tasks.jar
+    from(configurations.runtimeClasspath) {            // the kit and LWJGL, with this system's natives only
+        exclude { f -> f.name.contains('-natives-') && !f.name.contains('-natives-windows') && System.getProperty('os.name').toLowerCase().contains('win') }
+    }
+    into layout.buildDirectory.dir('jpackage/input')
+}
+
+tasks.register('releaseImage', Exec) {
+    group = 'distribution'
+    description = 'Portable application image with an embedded runtime (build/release/Banshee)'
+    dependsOn 'jpackageInput'
+    def dest = layout.buildDirectory.dir('release').get().asFile
+    doFirst { delete dest }
+    executable jpackageBin.get()
+    args jpackageArgs('app-image') + ['--dest', dest.absolutePath]
+}
+
+tasks.register('releaseZip', Zip) {
+    group = 'distribution'
+    description = 'Zips the application image'
+    dependsOn 'releaseImage'
+    def os = System.getProperty('os.name').toLowerCase().contains('win') ? 'windows'
+            : System.getProperty('os.name').toLowerCase().contains('mac') ? 'macos' : 'linux'
+    archiveFileName = "Banshee-${appVersion}-${os}.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(layout.buildDirectory.dir('release')) { include 'Banshee/**' }
+    // the licences go with the binaries (the kit's are in its own jars)
+    from(projectDir) { include 'README*.md', 'LICENSE', 'THIRD-PARTY.md'; into 'Banshee' }
+}
+
+tasks.register('releaseInstaller', Exec) {
+    group = 'distribution'
+    description = 'Native installer: -Ptype=msi|exe|deb|rpm|dmg|pkg'
+    dependsOn 'jpackageInput'
+    def dest = layout.buildDirectory.dir('installer').get().asFile
+    def type = project.findProperty('type') ?: 'msi'
+    executable jpackageBin.get()
+    def extra = type in ['msi', 'exe'] ? ['--win-menu', '--win-shortcut', '--win-dir-chooser'] : []
+    args jpackageArgs(type) + extra + ['--dest', dest.absolutePath]
+}

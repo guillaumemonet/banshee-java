@@ -1,0 +1,26 @@
+# --- Game data: never commit (copyrighted, rebuilt locally from your own disks) ---
+# Disk images and extracted data live in the parent folder (../*.zip, ../extracted, ../assets).
+*.zip
+*.adf
+
+# --- Build / IDE ---
+/build/
+/.gradle/
+.gradle/
+build/
+nbproject/private/
+.idea/
+*.iml
+__pycache__/
+*.pyc
+
+# --- Never versioned ---
+CLAUDE.md
+CLAUDE.local.md
+
+# --- Android: SDK path and signing secrets stay on this computer ---
+/android/local.properties
+/android/keystore.properties
+/android/build/
+/android/.gradle/
+*.jks

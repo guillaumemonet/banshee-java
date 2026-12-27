@@ -1,0 +1,117 @@
+// Android version: the game of ../src/main/java, without what only the desktop uses (window,
+// launcher and Swing log window), on the studio's game screen (touch pad, gamepads).
+//   ./gradlew -p android assembleDebug      (Android SDK: ANDROID_HOME or android/local.properties)
+//   ./gradlew -p android assembleRelease    (signed when android/keystore.properties exists)
+//
+// As on desktop, the APK holds no game data: the studio's launcher finds or imports the four
+// disks, and the game builds its data from them into the application's storage once.
+plugins {
+    id 'com.android.application' version '9.5.3'
+}
+
+def signing = new Properties()
+def signingFile = file('keystore.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+/** The game's version, the one of the desktop build. */
+def gameVersion = (file('../build.gradle').text =~ /(?m)^def appVersion = '([^']+)'/)[0][1]
+
+// the shared sources, without the desktop-only ones
+def sharedSources = layout.buildDirectory.dir('shared-src')
+def copySharedSources = tasks.register('copySharedSources', Sync) {
+    from('../src/main/java') {
+        exclude 'fr/eloane/banshee/Main.java', 'fr/eloane/banshee/boot/Boot.java', 'fr/eloane/banshee/ui/GameWindow.java', 'fr/eloane/banshee/ui/SetupWindow.java'
+    }
+    into sharedSources
+}
+
+android {
+    namespace = 'fr.eloane.banshee.android'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'fr.eloane.port.banshee'
+        minSdk = 34         // Android 14: the data build uses Java APIs added there (HexFormat, Stream.toList, readAllBytes)
+        targetSdk = 36
+        versionName = gameVersion
+        // 0.3.0 -> 300: one code per published version
+        versionCode = gameVersion.tokenize('.').inject(0) { acc, part -> acc * 100 + part.toInteger() }
+    }
+
+    sourceSets {
+        main {
+            java.directories.add(sharedSources.get().asFile.path)
+            // the check sums of the disks and of the data built from them (extract/*.sha1)
+            resources.directories.add('../src/main/resources')
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    signingConfigs {
+        if (signingFile.exists()) {
+            release {
+                storeFile = file(signing.storeFile)
+                storePassword = signing.storePassword
+                keyAlias = signing.keyAlias
+                keyPassword = signing.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        debug { applicationIdSuffix = '.debug' }       // beside the published version
+        release {
+            minifyEnabled = false
+            if (signingFile.exists()) signingConfig = signingConfigs.release
+        }
+    }
+
+    packaging {
+        resources.excludes += ['META-INF/*.md', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+    }
+
+    lint {
+        fatal.add('NewApi')
+        abortOnError = true
+    }
+}
+
+tasks.named('preBuild') { dependsOn copySharedSources }
+
+dependencies {
+    // the studio's shared library: launcher (disks), game screen (touch pad, gamepads), sound
+    implementation 'fr.eloane.kit:kit-amiga:0.14.1'
+    implementation 'fr.eloane.kit:kit-display-android:0.14.1'
+    implementation 'fr.eloane.kit:kit-audio-android:0.14.1'
+}
+
+/** Copies config_adf.json (root of the repository) into the assets, where the studio's launcher reads it. */
+abstract class PortConfigAsset extends DefaultTask {
+    @InputFile
+    abstract RegularFileProperty getConfig()
+
+    @OutputDirectory
+    abstract DirectoryProperty getOutputDir()
+
+    @TaskAction
+    void copy() {
+        File out = outputDir.get().asFile
+        out.mkdirs()
+        java.nio.file.Files.copy(config.get().asFile.toPath(), new File(out, 'config_adf.json').toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+def portConfigAsset = tasks.register('portConfigAsset', PortConfigAsset) {
+    config = file('../config_adf.json')
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(portConfigAsset, { it.outputDir })
+    }
+}

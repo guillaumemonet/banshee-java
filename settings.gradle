@@ -1,0 +1,4 @@
+rootProject.name = 'banshee-java'
+
+// The studio's shared library (ports/amiga-port-kit), built with the game.
+includeBuild('../../amiga-port-kit')
