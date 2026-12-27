@@ -17,12 +17,12 @@ manettes et le pad tactile.
 |:---:|:---:|:---:|
 | ![Menu](screenshots/01_title_menu.png) | ![Introduction](screenshots/02_intro.png) | ![Options](screenshots/08_options.png) |
 | Menu principal | Introduction | Options du jeu |
-| ![Niveau 1](screenshots/03_level1_powerups.png) | ![Brume du niveau 1](screenshots/04_level1_haze.png) | ![Boss du niveau 2](screenshots/05_level2_boss.png) |
-| Niveau 1 | Brume du niveau 1 | Boss du niveau 2 |
+| ![Niveau 1](screenshots/03_level1.png) | ![Brume du niveau 3](screenshots/04_haze.png) | ![Boss du niveau 2](screenshots/05_level2_boss.png) |
+| Niveau 1 | Brume du niveau 3 | Boss du niveau 2 |
 | ![Niveau 3](screenshots/06_level3.png) | ![Boss final](screenshots/07_final_boss.png) | ![Fin](screenshots/09_ending.png) |
 | Niveau 3 | Boss final | Fin du jeu |
 
-*Ces images sont tirées de ce portage en fonctionnement. Le nom, le titre, les graphismes et tous les éléments
+*Ces images sont tirées de ce portage en fonctionnement sur un téléphone Android, avec son pad tactile. Le nom, le titre, les graphismes et tous les éléments
 d'origine de Banshee restent la propriété de leurs auteurs et ayants droit respectifs.*
 
 ## Jouer

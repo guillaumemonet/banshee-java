@@ -17,12 +17,12 @@ keyboard, gamepads and the touch pad.
 |:---:|:---:|:---:|
 | ![Menu](screenshots/01_title_menu.png) | ![Introduction](screenshots/02_intro.png) | ![Options](screenshots/08_options.png) |
 | Main menu | Introduction | Options of the game |
-| ![Level 1](screenshots/03_level1_powerups.png) | ![Haze in level 1](screenshots/04_level1_haze.png) | ![Level 2 boss](screenshots/05_level2_boss.png) |
-| Level 1 | Haze in level 1 | Level 2 boss |
+| ![Level 1](screenshots/03_level1.png) | ![Haze in level 3](screenshots/04_haze.png) | ![Level 2 boss](screenshots/05_level2_boss.png) |
+| Level 1 | Haze in level 3 | Level 2 boss |
 | ![Level 3](screenshots/06_level3.png) | ![Final boss](screenshots/07_final_boss.png) | ![Ending](screenshots/09_ending.png) |
 | Level 3 | Final boss | Ending |
 
-*These pictures are taken from this port running. The Banshee name, title, graphics and all original assets remain the
+*These pictures are taken from this port running on an Android phone, with its touch pad. The Banshee name, title, graphics and all original assets remain the
 property of their respective authors and rights holders.*
 
 ## Playing
